@@ -1,0 +1,1309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nischal Srinivas Murthy — Financial Analyst</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0d1b2e;
+  --navy-mid: #142440;
+  --navy-light: #1e3358;
+  --gold: #c9a84c;
+  --gold-light: #e8c97a;
+  --cream: #f5f0e8;
+  --cream-dark: #e8e0d0;
+  --text: #d4cfc5;
+  --text-dim: #8a8880;
+  --white: #ffffff;
+  --card-bg: rgba(255,255,255,0.04);
+  --card-border: rgba(201,168,76,0.15);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--navy);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* NOISE TEXTURE OVERLAY */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.4;
+}
+
+/* NAV */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  padding: 0 60px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(13,27,46,0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(201,168,76,0.1);
+}
+
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  color: var(--gold);
+  letter-spacing: 0.02em;
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  gap: 36px;
+  list-style: none;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--text-dim);
+  font-size: 0.82rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover { color: var(--gold); }
+
+.nav-cta {
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: var(--gold) !important;
+  padding: 6px 18px;
+  border-radius: 3px;
+  transition: background 0.3s !important;
+}
+
+.nav-cta:hover { background: var(--gold) !important; color: var(--navy) !important; }
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 100px 60px 60px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 70% 40%, rgba(201,168,76,0.06) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 80% at 10% 80%, rgba(30,51,88,0.8) 0%, transparent 50%);
+}
+
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse 80% 80% at 80% 50%, black 0%, transparent 70%);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 680px;
+}
+
+.hero-eyebrow {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.78rem;
+  color: var(--gold);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.2s forwards;
+}
+
+.hero-eyebrow::before {
+  content: '';
+  display: block;
+  width: 40px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.hero-name {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3rem, 6vw, 5.5rem);
+  font-weight: 700;
+  color: var(--cream);
+  line-height: 1.1;
+  margin-bottom: 20px;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.4s forwards;
+}
+
+.hero-name span {
+  color: var(--gold);
+  display: block;
+}
+
+.hero-desc {
+  font-size: 1.05rem;
+  color: var(--text);
+  max-width: 500px;
+  margin-bottom: 36px;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.6s forwards;
+  line-height: 1.8;
+}
+
+.hero-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 40px;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.7s forwards;
+}
+
+.hero-tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--text-dim);
+  border: 1px solid rgba(201,168,76,0.2);
+  padding: 5px 14px;
+  border-radius: 2px;
+  letter-spacing: 0.05em;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 16px;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.8s forwards;
+}
+
+.btn-primary {
+  background: var(--gold);
+  color: var(--navy);
+  padding: 12px 28px;
+  border-radius: 3px;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.9rem;
+  letter-spacing: 0.02em;
+  transition: background 0.3s, transform 0.2s;
+}
+
+.btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--cream);
+  padding: 12px 28px;
+  border-radius: 3px;
+  text-decoration: none;
+  font-weight: 400;
+  font-size: 0.9rem;
+  border: 1px solid rgba(213,208,200,0.25);
+  transition: border-color 0.3s, color 0.3s;
+}
+
+.btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+.hero-photo {
+  position: absolute;
+  right: 80px;
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: 0;
+  animation: fadeIn 1.2s 0.5s forwards;
+}
+
+.hero-photo img {
+  width: 320px;
+  height: 400px;
+  object-fit: cover;
+  object-position: top;
+  filter: grayscale(20%) contrast(1.05);
+  border-radius: 4px;
+}
+
+.hero-photo::after {
+  content: '';
+  position: absolute;
+  inset: 12px -12px -12px 12px;
+  border: 1px solid var(--gold);
+  border-radius: 4px;
+  z-index: -1;
+  opacity: 0.4;
+}
+
+/* METRICS STRIP */
+.metrics-strip {
+  background: var(--navy-mid);
+  border-top: 1px solid var(--card-border);
+  border-bottom: 1px solid var(--card-border);
+  padding: 40px 60px;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0;
+}
+
+.metric {
+  padding: 16px 24px;
+  border-right: 1px solid rgba(201,168,76,0.1);
+  text-align: center;
+}
+
+.metric:last-child { border-right: none; }
+
+.metric-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--gold);
+  line-height: 1;
+}
+
+.metric-label {
+  font-size: 0.75rem;
+  color: var(--text-dim);
+  margin-top: 6px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* SECTION COMMONS */
+.section {
+  padding: 90px 60px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.72rem;
+  color: var(--gold);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.section-label::after {
+  content: '';
+  flex: 1;
+  max-width: 40px;
+  height: 1px;
+  background: var(--gold);
+  opacity: 0.5;
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 600;
+  color: var(--cream);
+  margin-bottom: 48px;
+  line-height: 1.2;
+}
+
+/* ABOUT */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: start;
+}
+
+.about-text p {
+  margin-bottom: 18px;
+  font-size: 1rem;
+  color: var(--text);
+  line-height: 1.85;
+}
+
+.about-text p:first-child {
+  font-size: 1.15rem;
+  color: var(--cream);
+}
+
+.about-aside {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 4px;
+  padding: 32px;
+  position: sticky;
+  top: 84px;
+}
+
+.aside-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(201,168,76,0.08);
+}
+
+.aside-item:last-child { border-bottom: none; }
+
+.aside-icon {
+  font-size: 1.2rem;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.aside-key {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--gold);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 3px;
+}
+
+.aside-val {
+  font-size: 0.9rem;
+  color: var(--cream);
+}
+
+/* EXPERIENCE */
+.exp-timeline { position: relative; }
+
+.exp-timeline::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 8px;
+  bottom: 0;
+  width: 1px;
+  background: linear-gradient(to bottom, var(--gold), transparent);
+  opacity: 0.3;
+}
+
+.exp-item {
+  padding-left: 36px;
+  margin-bottom: 52px;
+  position: relative;
+}
+
+.exp-item::before {
+  content: '';
+  position: absolute;
+  left: -4px;
+  top: 10px;
+  width: 9px;
+  height: 9px;
+  background: var(--gold);
+  border-radius: 50%;
+  box-shadow: 0 0 12px rgba(201,168,76,0.5);
+}
+
+.exp-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 4px;
+  padding: 28px 32px;
+  transition: border-color 0.3s, background 0.3s;
+}
+
+.exp-card:hover {
+  border-color: rgba(201,168,76,0.35);
+  background: rgba(255,255,255,0.06);
+}
+
+.exp-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  gap: 20px;
+}
+
+.exp-company-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 4px;
+}
+
+.exp-logo {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  background: rgba(255,255,255,0.08);
+  border-radius: 4px;
+  padding: 3px;
+}
+
+.exp-role {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem;
+  color: var(--cream);
+  font-weight: 600;
+}
+
+.exp-company {
+  font-size: 0.88rem;
+  color: var(--gold);
+  margin-top: 2px;
+}
+
+.exp-date {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--text-dim);
+  white-space: nowrap;
+  letter-spacing: 0.05em;
+  flex-shrink: 0;
+}
+
+.exp-bullets {
+  list-style: none;
+  margin-bottom: 16px;
+}
+
+.exp-bullets li {
+  padding: 5px 0 5px 20px;
+  position: relative;
+  font-size: 0.91rem;
+  color: var(--text);
+  line-height: 1.65;
+}
+
+.exp-bullets li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: var(--gold);
+  font-size: 0.8rem;
+  opacity: 0.7;
+}
+
+.exp-bullets li strong {
+  color: var(--gold-light);
+  font-weight: 500;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 14px;
+}
+
+.tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.72rem;
+  color: var(--text-dim);
+  border: 1px solid rgba(201,168,76,0.15);
+  padding: 3px 10px;
+  border-radius: 2px;
+  letter-spacing: 0.03em;
+}
+
+/* PROJECTS */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.project-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 4px;
+  padding: 28px;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s, border-color 0.3s;
+  cursor: default;
+}
+
+.project-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.project-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(201,168,76,0.3);
+}
+
+.project-card:hover::before { opacity: 1; }
+
+.project-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 3.5rem;
+  color: rgba(201,168,76,0.08);
+  font-weight: 700;
+  position: absolute;
+  top: 12px;
+  right: 20px;
+  line-height: 1;
+}
+
+.project-accuracy {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--gold);
+  letter-spacing: 0.1em;
+  margin-bottom: 10px;
+}
+
+.project-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  color: var(--cream);
+  font-weight: 600;
+  margin-bottom: 12px;
+  line-height: 1.3;
+}
+
+.project-desc {
+  font-size: 0.87rem;
+  color: var(--text);
+  line-height: 1.7;
+  margin-bottom: 16px;
+}
+
+.project-link {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--gold);
+  text-decoration: none;
+  letter-spacing: 0.08em;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: gap 0.2s;
+}
+
+.project-link:hover { gap: 10px; }
+
+/* SKILLS */
+.skills-container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px;
+}
+
+.skill-group {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 4px;
+  padding: 24px 28px;
+}
+
+.skill-group-title {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.72rem;
+  color: var(--gold);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(201,168,76,0.12);
+}
+
+.skill-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.pill {
+  font-size: 0.82rem;
+  color: var(--text);
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  padding: 5px 13px;
+  border-radius: 3px;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.pill:hover { border-color: rgba(201,168,76,0.3); color: var(--cream); }
+
+.pill.featured {
+  border-color: rgba(201,168,76,0.25);
+  color: var(--cream);
+  background: rgba(201,168,76,0.06);
+}
+
+/* EDUCATION */
+.edu-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  margin-bottom: 48px;
+}
+
+.edu-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 4px;
+  padding: 28px;
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+  transition: border-color 0.3s;
+}
+
+.edu-card:hover { border-color: rgba(201,168,76,0.3); }
+
+.edu-logo {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  background: rgba(255,255,255,0.07);
+  border-radius: 6px;
+  padding: 5px;
+  flex-shrink: 0;
+}
+
+.edu-degree {
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  color: var(--cream);
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.edu-school {
+  font-size: 0.83rem;
+  color: var(--gold);
+  margin-bottom: 4px;
+}
+
+.edu-date {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.74rem;
+  color: var(--text-dim);
+}
+
+.cert-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  color: var(--cream);
+  margin-bottom: 20px;
+}
+
+.cert-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.cert-list li {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 3px;
+  padding: 14px 18px;
+  font-size: 0.86rem;
+  color: var(--text);
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.cert-list li::before {
+  content: '✦';
+  color: var(--gold);
+  font-size: 0.7rem;
+  margin-top: 3px;
+  flex-shrink: 0;
+}
+
+/* CONTACT */
+.contact-wrap {
+  background: var(--navy-mid);
+  border-top: 1px solid var(--card-border);
+  border-bottom: 1px solid var(--card-border);
+  padding: 80px 60px;
+}
+
+.contact-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.contact-text h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.5rem;
+  color: var(--cream);
+  margin-bottom: 14px;
+  line-height: 1.2;
+}
+
+.contact-text p {
+  color: var(--text);
+  font-size: 0.95rem;
+  line-height: 1.8;
+  max-width: 400px;
+}
+
+.contact-links {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.contact-link {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 4px;
+  text-decoration: none;
+  color: var(--cream);
+  font-size: 0.9rem;
+  transition: border-color 0.3s, background 0.3s;
+}
+
+.contact-link:hover {
+  border-color: var(--gold);
+  background: rgba(201,168,76,0.05);
+  color: var(--gold);
+}
+
+.contact-icon {
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.contact-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  display: block;
+  margin-bottom: 2px;
+}
+
+/* FOOTER */
+footer {
+  padding: 28px 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid rgba(201,168,76,0.08);
+}
+
+.footer-name {
+  font-family: 'Playfair Display', serif;
+  color: var(--gold);
+  font-size: 0.95rem;
+}
+
+.footer-note {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.72rem;
+  color: var(--text-dim);
+  letter-spacing: 0.05em;
+}
+
+/* DIVIDER */
+.divider {
+  border: none;
+  border-top: 1px solid rgba(201,168,76,0.08);
+}
+
+/* ANIMATIONS */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.7s, transform 0.7s;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--navy); }
+::-webkit-scrollbar-thumb { background: rgba(201,168,76,0.3); border-radius: 3px; }
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  nav { padding: 0 24px; }
+  .nav-links { display: none; }
+  .hero { padding: 100px 24px 60px; }
+  .hero-photo { display: none; }
+  .metrics-strip { grid-template-columns: repeat(3, 1fr); padding: 32px 24px; }
+  .section { padding: 60px 24px; }
+  .about-grid { grid-template-columns: 1fr; }
+  .projects-grid { grid-template-columns: 1fr; }
+  .skills-container { grid-template-columns: 1fr; }
+  .edu-grid { grid-template-columns: 1fr; }
+  .cert-list { grid-template-columns: 1fr; }
+  .contact-inner { grid-template-columns: 1fr; gap: 40px; }
+  .contact-wrap { padding: 60px 24px; }
+  footer { padding: 20px 24px; flex-direction: column; gap: 8px; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">NSM</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact" class="nav-cta">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Financial Analyst &amp; Data Specialist</div>
+    <h1 class="hero-name">
+      Nischal<br>
+      <span>Srinivas Murthy</span>
+    </h1>
+    <p class="hero-desc">
+      I turn financial data into decisions. FP&amp;A analyst with a developer's toolkit — building dashboards, automating workflows, and finding the numbers that matter.
+    </p>
+    <div class="hero-tags">
+      <span class="hero-tag">Power BI</span>
+      <span class="hero-tag">SQL</span>
+      <span class="hero-tag">Python</span>
+      <span class="hero-tag">PeopleSoft</span>
+      <span class="hero-tag">Excel VBA</span>
+      <span class="hero-tag">Available Jul 2026</span>
+    </div>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Get in Touch</a>
+      <a href="Nischal_Financial_Master_resume.pdf" target="_blank" class="btn-ghost">Download Resume</a>
+    </div>
+  </div>
+  <div class="hero-photo">
+    <img src="nischal_opt_photo_cropped.jpg" alt="Nischal Srinivas Murthy">
+  </div>
+</section>
+
+<!-- METRICS STRIP -->
+<div class="metrics-strip">
+  <div class="metric"><div class="metric-num">$30M+</div><div class="metric-label">Operation Managed</div></div>
+  <div class="metric"><div class="metric-num">$65K+</div><div class="metric-label">Variances Found</div></div>
+  <div class="metric"><div class="metric-num">30%</div><div class="metric-label">Reporting Time Saved</div></div>
+  <div class="metric"><div class="metric-num">25%</div><div class="metric-label">Close Accuracy Gain</div></div>
+  <div class="metric"><div class="metric-num">1,300+</div><div class="metric-label">Monthly Transactions</div></div>
+  <div class="metric"><div class="metric-num">0</div><div class="metric-label">Compliance Exceptions</div></div>
+</div>
+
+<!-- ABOUT -->
+<div id="about" class="section reveal">
+  <div class="section-label">Who I Am</div>
+  <h2 class="section-title">About Me</h2>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>I work as a Financial Analyst at the University of North Texas, supporting financial reporting, budgeting, and forecasting across a $30M+ operation spanning 25 locations.</p>
+      <p>What sets me apart is a background in software development alongside finance. I don't just analyze data — I build the systems that make analysis faster and more reliable. From automated Excel models to SQL data pipelines and Power BI dashboards, I create tools that last.</p>
+      <p>I am pursuing my MS in Information Technology at UNT and will be ready for full-time roles from July 2026. I am open to relocating anywhere in the US.</p>
+    </div>
+    <div class="about-aside">
+      <div class="aside-item">
+        <div class="aside-icon">📍</div>
+        <div>
+          <div class="aside-key">Location</div>
+          <div class="aside-val">Denton, TX · Open to Relocation</div>
+        </div>
+      </div>
+      <div class="aside-item">
+        <div class="aside-icon">📅</div>
+        <div>
+          <div class="aside-key">Available</div>
+          <div class="aside-val">July 6, 2026</div>
+        </div>
+      </div>
+      <div class="aside-item">
+        <div class="aside-icon">🎓</div>
+        <div>
+          <div class="aside-key">Degree</div>
+          <div class="aside-val">MS Information Technology · UNT · GPA 3.2</div>
+        </div>
+      </div>
+      <div class="aside-item">
+        <div class="aside-icon">💼</div>
+        <div>
+          <div class="aside-key">Focus</div>
+          <div class="aside-val">FP&amp;A · Financial Reporting · Analytics</div>
+        </div>
+      </div>
+      <div class="aside-item">
+        <div class="aside-icon">🌐</div>
+        <div>
+          <div class="aside-key">Languages</div>
+          <div class="aside-val">English · Kannada · Hindi</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- EXPERIENCE -->
+<div id="experience" class="section reveal">
+  <div class="section-label">Where I've Worked</div>
+  <h2 class="section-title">Experience</h2>
+  <div class="exp-timeline">
+
+    <div class="exp-item">
+      <div class="exp-card">
+        <div class="exp-top">
+          <div>
+            <div class="exp-company-row">
+              <img class="exp-logo" src="university-of-north-texas-unt-logo-vector.png" alt="UNT">
+              <div>
+                <div class="exp-role">Accounting &amp; Financial Analyst</div>
+                <div class="exp-company">University of North Texas</div>
+              </div>
+            </div>
+          </div>
+          <div class="exp-date">May 2025 – Present · Denton, TX</div>
+        </div>
+        <ul class="exp-bullets">
+          <li>Prepared weekly and monthly financial reports across <strong>25 locations</strong> within a <strong>$30M+ operation</strong> using PeopleSoft Financials and Coupa</li>
+          <li>Identified <strong>$65K+</strong> in budget variances across 6 departmental accounts and 4 cost centers</li>
+          <li>Built <strong>Power BI dashboards</strong> and automated <strong>Excel (VBA, PivotTables, Power Pivot)</strong> models — cutting manual reporting time by <strong>30%</strong></li>
+          <li>Improved month-end close accuracy by <strong>25%</strong> through process automation</li>
+          <li>Maintained <strong>zero compliance exceptions</strong> across <strong>1,300+ monthly transactions</strong> for 6 straight months</li>
+        </ul>
+        <div class="tags">
+          <span class="tag">PeopleSoft</span><span class="tag">Coupa</span><span class="tag">Power BI</span>
+          <span class="tag">Excel VBA</span><span class="tag">SQL</span><span class="tag">Python</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-card">
+        <div class="exp-top">
+          <div>
+            <div class="exp-company-row">
+              <img class="exp-logo" src="edel-smart-devices-pvt-ltd.png" alt="EDEL">
+              <div>
+                <div class="exp-role">Full Stack Web Developer</div>
+                <div class="exp-company">EDEL Smart Devices Pvt Ltd</div>
+              </div>
+            </div>
+          </div>
+          <div class="exp-date">Sept 2023 – Oct 2024 · Bengaluru, India</div>
+        </div>
+        <ul class="exp-bullets">
+          <li>Built a production-ready booking platform — reduced manual scheduling effort by <strong>~40%</strong></li>
+          <li>Optimized MySQL database schemas improving query performance by <strong>~35%</strong></li>
+          <li>Reduced post-launch bugs by <strong>~30%</strong> through end-to-end testing and documentation</li>
+        </ul>
+        <div class="tags">
+          <span class="tag">PHP</span><span class="tag">MySQL</span><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-card">
+        <div class="exp-top">
+          <div>
+            <div class="exp-company-row">
+              <img class="exp-logo" src="edel-smart-devices-pvt-ltd 1.png" alt="EDEL">
+              <div>
+                <div class="exp-role">Web Application Developer Intern</div>
+                <div class="exp-company">EDEL Smart Devices Pvt Ltd</div>
+              </div>
+            </div>
+          </div>
+          <div class="exp-date">Apr 2023 – Aug 2023 · Bengaluru, India</div>
+        </div>
+        <ul class="exp-bullets">
+          <li>Supported development of responsive web applications, maintained databases, and collaborated with senior developers to reduce defects and improve turnaround</li>
+        </ul>
+        <div class="tags">
+          <span class="tag">PHP</span><span class="tag">MySQL</span><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-card">
+        <div class="exp-top">
+          <div>
+            <div class="exp-company-row">
+              <img class="exp-logo" src="kpcl-logo.png" alt="KPCL">
+              <div>
+                <div class="exp-role">Full Stack Web Developer Intern</div>
+                <div class="exp-company">Karnataka Power Corporation Ltd (KPCL)</div>
+              </div>
+            </div>
+          </div>
+          <div class="exp-date">Jun 2022 – Aug 2022 · Bengaluru, India</div>
+        </div>
+        <ul class="exp-bullets">
+          <li>Built an internal records management system reducing manual processing by <strong>~30%</strong></li>
+          <li>Optimized database queries improving performance by <strong>~35%</strong></li>
+        </ul>
+        <div class="tags">
+          <span class="tag">PHP</span><span class="tag">MySQL</span><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- PROJECTS -->
+<div id="projects" class="section reveal">
+  <div class="section-label">What I've Built</div>
+  <h2 class="section-title">Projects</h2>
+  <div class="projects-grid">
+
+    <div class="project-card">
+      <div class="project-num">01</div>
+      <div class="project-accuracy">97% ACCURACY</div>
+      <div class="project-title">Financial Fraud Detection &amp; Explainability</div>
+      <p class="project-desc">Analyzes 284,000+ financial transactions to flag fraudulent ones using machine learning. The key feature: it explains why each transaction was flagged — not just a prediction, but a reason.</p>
+      <div class="tags"><span class="tag">Python</span><span class="tag">XGBoost</span><span class="tag">SHAP</span><span class="tag">SQL</span></div>
+      <br>
+      <a class="project-link" href="https://github.com/Nischal-S/Financial-Fraud-detection-and-explainability" target="_blank">View on GitHub →</a>
+    </div>
+
+    <div class="project-card">
+      <div class="project-num">02</div>
+      <div class="project-title">Amazon Electronics Sales Analysis</div>
+      <p class="project-desc">End-to-end retail sales analysis uncovering purchasing patterns, seasonal trends, and product performance across a large dataset. Built Power BI dashboards for clear presentation of findings.</p>
+      <div class="tags"><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">Power BI</span><span class="tag">Pandas</span></div>
+      <br>
+      <a class="project-link" href="https://github.com/Nischal-S/Data-Driven-Insights-from-Amazon-Electronics-Sales/tree/main" target="_blank">View on GitHub →</a>
+    </div>
+
+    <div class="project-card">
+      <div class="project-num">03</div>
+      <div class="project-accuracy">95% ACCURACY</div>
+      <div class="project-title">Indian Sign Language Classification</div>
+      <p class="project-desc">Recognizes Indian Sign Language gestures from video using pose detection and machine learning. Achieved 95% accuracy across the test set with full methodology documentation.</p>
+      <div class="tags"><span class="tag">Python</span><span class="tag">XGBoost</span><span class="tag">Pose Detection</span><span class="tag">Scikit-learn</span></div>
+    </div>
+
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- SKILLS -->
+<div id="skills" class="section reveal">
+  <div class="section-label">What I Know</div>
+  <h2 class="section-title">Skills</h2>
+  <div class="skills-container">
+    <div class="skill-group">
+      <div class="skill-group-title">Financial Analysis</div>
+      <div class="skill-pills">
+        <span class="pill featured">Financial Reporting</span>
+        <span class="pill featured">Budgeting &amp; Forecasting</span>
+        <span class="pill featured">Variance Analysis</span>
+        <span class="pill">Financial Modeling</span>
+        <span class="pill">Month-End Close</span>
+        <span class="pill">Internal Controls</span>
+        <span class="pill">AP Workflows</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Analytics &amp; BI Tools</div>
+      <div class="skill-pills">
+        <span class="pill featured">Power BI</span>
+        <span class="pill featured">SQL</span>
+        <span class="pill featured">Python (Pandas, NumPy)</span>
+        <span class="pill featured">Excel VBA</span>
+        <span class="pill">PivotTables</span>
+        <span class="pill">Power Pivot</span>
+        <span class="pill">XLOOKUP</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Financial Systems</div>
+      <div class="skill-pills">
+        <span class="pill featured">PeopleSoft Financials</span>
+        <span class="pill featured">Coupa</span>
+        <span class="pill">SAP S/4HANA (Coursework)</span>
+        <span class="pill">MySQL</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Development</div>
+      <div class="skill-pills">
+        <span class="pill">PHP</span>
+        <span class="pill">HTML / CSS</span>
+        <span class="pill">JavaScript</span>
+        <span class="pill">MySQL</span>
+        <span class="pill">Node.js</span>
+        <span class="pill">ETL Pipelines</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- EDUCATION -->
+<div id="education" class="section reveal">
+  <div class="section-label">Where I Studied</div>
+  <h2 class="section-title">Education</h2>
+  <div class="edu-grid">
+    <div class="edu-card">
+      <img class="edu-logo" src="university-of-north-texas-unt-logo-vector.png" alt="UNT">
+      <div>
+        <div class="edu-degree">Master of Science in Information Technology</div>
+        <div class="edu-school">University of North Texas</div>
+        <div class="edu-date">Jan 2025 – May 2027 · GPA: 3.2/4.0 · Denton, TX</div>
+      </div>
+    </div>
+    <div class="edu-card">
+      <img class="edu-logo" src="474a5a0cb1279d5b8ff624214034fedd.jpg" alt="PES University">
+      <div>
+        <div class="edu-degree">Bachelor of Engineering in Computer Science</div>
+        <div class="edu-school">PES University</div>
+        <div class="edu-date">Aug 2019 – Jun 2023 · Bengaluru, India</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cert-title">Certifications</div>
+  <ul class="cert-list">
+    <li>Microsoft Excel: Advanced (VBA, PivotTables, Power Pivot, XLOOKUP, Financial Modeling)</li>
+    <li>Power BI: Dashboard Development and Financial Reporting</li>
+    <li>SAP S/4HANA Financial Accounting — In Progress (UNT Coursework)</li>
+  </ul>
+</div>
+
+<!-- CONTACT -->
+<div id="contact" class="contact-wrap reveal">
+  <div class="contact-inner">
+    <div class="contact-text">
+      <div class="section-label">Say Hello</div>
+      <h2>Let's work together.</h2>
+      <p style="margin-top: 16px;">I am available from July 2026 and open to relocating anywhere in the US. Whether it's a full-time role, a conversation, or a question about my work — reach out.</p>
+    </div>
+    <div class="contact-links">
+      <a class="contact-link" href="mailto:nischalsrinivas46@gmail.com">
+        <span class="contact-icon">📧</span>
+        <div>
+          <span class="contact-label">Email</span>
+          nischalsrinivas46@gmail.com
+        </div>
+      </a>
+      <a class="contact-link" href="https://www.linkedin.com/in/s-nischal/" target="_blank">
+        <span class="contact-icon">🔗</span>
+        <div>
+          <span class="contact-label">LinkedIn</span>
+          linkedin.com/in/s-nischal
+        </div>
+      </a>
+      <a class="contact-link" href="https://github.com/Nischal-S" target="_blank">
+        <span class="contact-icon">💻</span>
+        <div>
+          <span class="contact-label">GitHub</span>
+          github.com/Nischal-S
+        </div>
+      </a>
+      <a class="contact-link" href="Nischal_Financial_Master_resume.pdf" target="_blank">
+        <span class="contact-icon">📄</span>
+        <div>
+          <span class="contact-label">Resume</span>
+          Download PDF
+        </div>
+      </a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-name">Nischal Srinivas Murthy</div>
+  <div class="footer-note">Financial Analyst · Available July 2026 · Open to Relocation</div>
+</footer>
+
+<script>
+// Scroll reveal
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1 });
+reveals.forEach(el => observer.observe(el));
+
+// Stagger metric cards on load
+document.querySelectorAll('.metric').forEach((el, i) => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(16px)';
+  el.style.transition = `opacity 0.5s ${i * 0.08}s, transform 0.5s ${i * 0.08}s`;
+  setTimeout(() => {
+    el.style.opacity = '1';
+    el.style.transform = 'translateY(0)';
+  }, 400 + i * 80);
+});
+</script>
+
+</body>
+</html>
